@@ -16,7 +16,7 @@ function siteUrl() {
   return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 }
 
-export async function registerAction(input: unknown): Promise<ActionResult> {
+export async function registerAction(input: unknown, next?: string): Promise<ActionResult> {
   const parsed = registerSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
   const supabase = await createClient();
@@ -25,7 +25,7 @@ export async function registerAction(input: unknown): Promise<ActionResult> {
     password: parsed.data.password,
     options: {
       data: { full_name: parsed.data.fullName },
-      emailRedirectTo: `${siteUrl()}/auth/callback?next=/onboarding`,
+      emailRedirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(safeRedirectPath(next, "/onboarding"))}`,
     },
   });
   if (error) return { ok: false, error: error.message };
