@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { CreateWorkspaceForm } from "@/components/workspace/create-workspace-form";
 import { getMyWorkspaces, requireUser } from "@/lib/services/workspaces";
@@ -8,6 +9,10 @@ import { Button } from "@/components/ui/button";
 export default async function OnboardingPage() {
   const user = await requireUser();
   if (!user) redirect("/login?next=/onboarding");
+  const pendingInvite = (await cookies()).get("nexora-pending-invite")?.value;
+  if (pendingInvite && /^\/invite\/[A-Za-z0-9_-]+$/.test(pendingInvite)) {
+    redirect(pendingInvite);
+  }
   const workspaces = await getMyWorkspaces();
   if (workspaces.length > 0) redirect(`/w/${workspaces[0].slug}/dashboard`);
 
