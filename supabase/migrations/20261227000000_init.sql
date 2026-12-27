@@ -300,7 +300,7 @@ create policy profiles_update on public.profiles for update to authenticated
 
 -- workspaces
 create policy workspaces_select on public.workspaces for select to authenticated
-  using (public.is_workspace_member(id));
+  using (owner_id = auth.uid() or public.is_workspace_member(id));
 create policy workspaces_insert on public.workspaces for insert to authenticated
   with check (owner_id = auth.uid());
 create policy workspaces_update on public.workspaces for update to authenticated
