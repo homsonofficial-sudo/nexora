@@ -70,7 +70,11 @@ export function TeamManager({
     const res = await inviteMemberAction(workspaceSlug, values);
     if (res.ok) {
       setInviteUrl(res.inviteUrl);
-      setMessage(`Invitation created for ${res.email}. Share this link with them — it expires in 7 days and only works for that email.`);
+      setMessage(
+        res.emailSent
+          ? `Invitation email sent to ${res.email}. The link below is a backup — it expires in 7 days and only works for that email.`
+          : `Invitation created for ${res.email}, but the email could not be sent. Share this link with them — it expires in 7 days and only works for that email.`,
+      );
       form.reset();
       router.refresh();
     } else {
