@@ -25,7 +25,7 @@ nothing here is a placeholder dressed up as a finished feature.
 | M4 Projects & tasks | ✅ CRUD, search/filter/pagination, assignees, deadlines, comments; build + tests verified, live test pending deployment |
 | M5 Kanban board | ✅ dnd-kit drag + keyboard, fractional positions persisted, optimistic with revert; drag tested in browser, live persistence pending deployment |
 | M6 Dashboard & analytics | ✅ Recharts trend/status/workload, project progress, overdue/upcoming, activity feed — all computed from real rows, honest empty states |
-| M7 Settings & notifications | ⏳ |
+| M7 Settings & notifications | ✅ |
 | M8 Polish, demo account, production deploy | ⏳ Needs GitHub + Vercel |
 
 ## Documentation
