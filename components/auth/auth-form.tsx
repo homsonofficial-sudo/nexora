@@ -44,7 +44,7 @@ export function AuthForm({ mode, next, notice }: { mode: Mode; next?: string; no
       mode === "login"
         ? await loginAction(values, next)
         : mode === "register"
-          ? await registerAction(values)
+          ? await registerAction(values, next)
           : mode === "forgot"
             ? await forgotPasswordAction(values)
             : await resetPasswordAction(values);
