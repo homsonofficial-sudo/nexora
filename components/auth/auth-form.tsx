@@ -52,8 +52,19 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-6 py-16">
-      <Link href="/" className="mb-8 text-lg font-semibold tracking-tight">
+    <main className="relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden px-6 py-16">
+      {/* Minimal themed backdrop: dot grid fading at the edges, two soft
+          colour washes in the brand accent and success tones. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--border)_1px,transparent_0)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,black,transparent)]" />
+        <div className="absolute -top-32 left-1/2 h-72 w-72 -translate-x-[85%] rounded-full bg-accent/15 blur-3xl" />
+        <div className="absolute -bottom-40 left-1/2 h-80 w-80 translate-x-[15%] rounded-full bg-success/10 blur-3xl" />
+      </div>
+      <div className="relative w-full max-w-sm rounded-2xl border border-border bg-surface p-8 shadow-[0_8px_40px_-12px_rgba(23,28,43,0.18)]">
+      <Link href="/" className="mb-8 flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+        <span className="flex size-8 items-center justify-center rounded-[9px] bg-accent text-sm font-bold text-accent-foreground">
+          N
+        </span>
         NEXORA
       </Link>
       <h1 className="text-2xl font-semibold tracking-tight">{config.title}</h1>
@@ -134,6 +145,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
             </Link>
           </p>
         )}
+      </div>
       </div>
     </main>
   );
