@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { CheckSquare, FolderKanban, LayoutDashboard, SquareKanban, Users } from "lucide-react";
+import { Bell, CheckSquare, FolderKanban, LayoutDashboard, Settings, SquareKanban, Users } from "lucide-react";
 import { logoutAction } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
+import { ThemeSync } from "@/components/settings/theme-sync";
+import { getMyProfile, getUnreadNotificationCount } from "@/lib/services/notifications";
 import { getMyWorkspaces, getWorkspaceBySlug, requireUser } from "@/lib/services/workspaces";
 
 export default async function WorkspaceLayout({
@@ -17,7 +19,11 @@ export default async function WorkspaceLayout({
   if (!user) redirect(`/login?next=/w/${workspaceSlug}/dashboard`);
   const found = await getWorkspaceBySlug(workspaceSlug);
   if (!found) notFound();
-  const workspaces = await getMyWorkspaces();
+  const [workspaces, profile, unreadCount] = await Promise.all([
+    getMyWorkspaces(),
+    getMyProfile(user.id),
+    getUnreadNotificationCount(user.id),
+  ]);
   const { workspace, role } = found;
 
   return (
@@ -61,6 +67,23 @@ export default async function WorkspaceLayout({
             <CheckSquare className="size-4" aria-hidden /> Tasks
           </Link>
           <Link
+            href={`/w/${workspace.slug}/notifications`}
+            className="flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm hover:bg-background"
+          >
+            <Bell className="size-4" aria-hidden /> Notifications
+            {unreadCount > 0 && (
+              <span className="ml-auto rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-medium leading-none text-accent-foreground">
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </span>
+            )}
+          </Link>
+          <Link
+            href={`/w/${workspace.slug}/settings`}
+            className="flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm hover:bg-background"
+          >
+            <Settings className="size-4" aria-hidden /> Settings
+          </Link>
+          <Link
             href={`/w/${workspace.slug}/team`}
             className="flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm hover:bg-background"
           >
@@ -94,7 +117,10 @@ export default async function WorkspaceLayout({
           </form>
         </div>
       </aside>
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="min-w-0 flex-1">
+        {profile && <ThemeSync theme={profile.theme} />}
+        {children}
+      </div>
     </div>
   );
 }
