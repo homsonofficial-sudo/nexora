@@ -2,6 +2,7 @@
 
 import { createHash, randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { canAdminister, type WorkspaceRole } from "@/lib/permissions";
@@ -200,5 +201,6 @@ export async function acceptInvitationAction(token: string): Promise<ActionResul
     .select("slug")
     .eq("id", workspaceId)
     .single();
+  (await cookies()).delete("nexora-pending-invite");
   redirect(workspace ? `/w/${workspace.slug}/dashboard` : "/onboarding");
 }
