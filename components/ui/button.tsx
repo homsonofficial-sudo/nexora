@@ -12,6 +12,7 @@ const buttonVariants = cva(
         secondary:
           "border border-border bg-surface text-foreground hover:bg-background",
         ghost: "text-foreground hover:bg-background",
+        danger: "bg-red-600 text-white hover:bg-red-700",
       },
       size: {
         default: "h-10 px-4",
