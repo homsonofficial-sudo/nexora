@@ -59,6 +59,46 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--border)_1px,transparent_0)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,black,transparent)]" />
         <div className="absolute -top-32 left-1/2 h-72 w-72 -translate-x-[85%] rounded-full bg-accent/15 blur-3xl" />
         <div className="absolute -bottom-40 left-1/2 h-80 w-80 translate-x-[15%] rounded-full bg-success/10 blur-3xl" />
+        {/* Faint product motifs: a Kanban column with task cards on the
+            left, an analytics line chart on the right, small rings and
+            plus marks scattered between. Hidden on small screens. */}
+        <svg className="absolute left-[6%] top-1/2 hidden -translate-y-1/2 lg:block" width="190" height="340" viewBox="0 0 190 340" fill="none">
+          <rect x="1" y="1" width="188" height="338" rx="14" stroke="var(--border)" strokeDasharray="5 6" />
+          <circle cx="26" cy="30" r="5" fill="var(--accent)" opacity="0.35" />
+          <rect x="42" y="25" width="70" height="9" rx="4.5" fill="var(--border)" />
+          {[0, 1, 2].map((i) => (
+            <g key={i} opacity={1 - i * 0.28}>
+              <rect x="18" y={58 + i * 92} width="154" height="76" rx="10" fill="var(--surface)" stroke="var(--border)" />
+              <rect x="32" y={74 + i * 92} width="86" height="8" rx="4" fill="var(--border)" />
+              <rect x="32" y={92 + i * 92} width="56" height="8" rx="4" fill="var(--border)" opacity="0.7" />
+              <rect x="32" y={112 + i * 92} width="34" height="10" rx="5" fill="var(--accent)" opacity="0.22" />
+              <circle cx="150" cy={117 + i * 92} r="8" fill="var(--success)" opacity="0.25" />
+            </g>
+          ))}
+        </svg>
+        <svg className="absolute right-[6%] top-1/2 hidden -translate-y-1/2 lg:block" width="210" height="300" viewBox="0 0 210 300" fill="none">
+          <rect x="1" y="1" width="208" height="188" rx="14" fill="var(--surface)" fillOpacity="0.55" stroke="var(--border)" strokeDasharray="5 6" />
+          <rect x="22" y="24" width="74" height="9" rx="4.5" fill="var(--border)" />
+          <polyline points="24,150 62,118 96,132 130,86 164,64 188,44" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M24 150 L62 118 L96 132 L130 86 L164 64 L188 44 L188 168 L24 168 Z" fill="var(--accent)" opacity="0.07" />
+          {[24, 62, 96, 130, 164, 188].map((x, i) => (
+            <circle key={x} cx={x} cy={[150, 118, 132, 86, 64, 44][i]} r="4" fill="var(--surface)" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="2" />
+          ))}
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={22 + i * 46} y={232 - i * 14} width="26" height={52 + i * 14} rx="6" fill={i === 3 ? "var(--success)" : "var(--accent)"} opacity={0.14 + i * 0.07} />
+          ))}
+        </svg>
+        <svg className="absolute left-[24%] top-[14%] hidden md:block" width="54" height="54" viewBox="0 0 54 54" fill="none">
+          <circle cx="27" cy="27" r="24" stroke="var(--accent)" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="4 6" />
+          <circle cx="27" cy="27" r="4" fill="var(--accent)" opacity="0.35" />
+        </svg>
+        <svg className="absolute bottom-[13%] right-[25%] hidden md:block" width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17" stroke="var(--success)" strokeOpacity="0.35" strokeWidth="2" />
+        </svg>
+        <span className="absolute left-[31%] bottom-[18%] hidden select-none text-xl font-light text-accent/35 md:block">+</span>
+        <span className="absolute right-[32%] top-[16%] hidden select-none text-xl font-light text-success/40 md:block">+</span>
+        <span className="absolute left-[16%] top-[10%] hidden select-none text-base font-light text-muted-foreground/40 lg:block">+</span>
+        <span className="absolute bottom-[9%] right-[15%] hidden select-none text-base font-light text-accent/30 lg:block">+</span>
       </div>
       <div className="relative w-full max-w-sm rounded-2xl border border-border bg-surface p-8 shadow-[0_8px_40px_-12px_rgba(23,28,43,0.18)]">
       <Link href="/" className="mb-8 flex items-center gap-2.5 text-lg font-semibold tracking-tight">
