@@ -30,7 +30,7 @@ const CONFIG = {
   reset: { title: "Choose a new password", submit: "Update password", schema: resetPasswordSchema },
 } as const;
 
-export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
+export function AuthForm({ mode, next, notice }: { mode: Mode; next?: string; notice?: string }) {
   const config = CONFIG[mode];
   const [result, setResult] = useState<ActionResult | null>(null);
   const form = useForm<Record<string, string>>({
@@ -108,6 +108,11 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
         NEXORA
       </Link>
       <h1 className="text-2xl font-semibold tracking-tight">{config.title}</h1>
+      {notice && (
+        <p role="alert" className="mt-4 rounded-[10px] border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+          {notice}
+        </p>
+      )}
       <form onSubmit={form.handleSubmit(onSubmit)} className="mt-8 space-y-4" noValidate>
         {mode === "register" && (
           <div className="space-y-2">
