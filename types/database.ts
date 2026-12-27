@@ -106,3 +106,24 @@ export interface ActivityLog {
   metadata: Record<string, unknown>;
   created_at: string;
 }
+
+export type NotificationType =
+  | "task_assigned"
+  | "task_comment"
+  | "invitation"
+  | "role_changed"
+  | "task_due";
+
+export interface AppNotification {
+  id: string;
+  user_id: string;
+  workspace_id: string | null;
+  type: NotificationType;
+  title: string;
+  body: string | null;
+  entity_type: string | null;
+  entity_id: string | null;
+  is_read: boolean;
+  read_at: string | null;
+  created_at: string;
+}
