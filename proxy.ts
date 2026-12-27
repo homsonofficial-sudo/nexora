@@ -35,6 +35,13 @@ export async function proxy(request: NextRequest) {
   const { data } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
   const isProtected = path.startsWith("/w/") || path === "/onboarding";
+  if (path.startsWith("/invite/")) {
+    response.cookies.set("nexora-pending-invite", path, {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+      sameSite: "lax",
+    });
+  }
   if (isProtected && !data.user) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", path);
