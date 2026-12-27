@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { canAdminister, type WorkspaceRole } from "@/lib/permissions";
+import { sendInviteEmail } from "@/lib/email";
 import { getWorkspaceBySlug, requireUser } from "@/lib/services/workspaces";
 import { createWorkspaceSchema, inviteSchema, slugify } from "@/lib/validations/auth";
 import type { ActionResult } from "./auth";
@@ -38,7 +39,7 @@ export async function createWorkspaceAction(input: unknown): Promise<ActionResul
 }
 
 export type InviteResult =
-  | { ok: true; inviteUrl: string; email: string }
+  | { ok: true; inviteUrl: string; email: string; emailSent: boolean }
   | { ok: false; error: string };
 
 export async function inviteMemberAction(
@@ -86,9 +87,17 @@ export async function inviteMemberAction(
   });
   revalidatePath(`/w/${workspaceSlug}/team`);
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  // Email delivery is wired in a later milestone; until then the admin
-  // shares this link. The raw token is shown once and never stored.
-  return { ok: true, email: parsed.data.email, inviteUrl: `${base}/invite/${token}` };
+  const inviteUrl = `${base}/invite/${token}`;
+  // Email is best-effort: the invitation exists either way, and the raw
+  // token is shown once to the admin as a fallback. Never stored.
+  const emailSent = await sendInviteEmail({
+    to: parsed.data.email,
+    workspaceName: found.workspace.name,
+    inviterEmail: user.email ?? "A teammate",
+    role: parsed.data.role,
+    inviteUrl,
+  });
+  return { ok: true, email: parsed.data.email, inviteUrl, emailSent };
 }
 
 async function requireAdmin(workspaceSlug: string) {
