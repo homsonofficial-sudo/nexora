@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import {
@@ -97,6 +98,11 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
           {form.formState.isSubmitting ? "Please wait…" : config.submit}
         </Button>
       </form>
+      {(mode === "login" || mode === "register") && (
+        <div className="mt-6">
+          <OAuthButtons next={next} />
+        </div>
+      )}
       <div className="mt-6 space-y-2 text-sm text-muted-foreground">
         {mode === "login" && (
           <>
