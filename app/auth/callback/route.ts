@@ -14,7 +14,15 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type");
-  const next = safeRedirectPath(searchParams.get("next"));
+  let next = safeRedirectPath(searchParams.get("next"));
+  const pendingInvite = request.cookies.get("nexora-pending-invite")?.value;
+  if (
+    next === "/onboarding" &&
+    pendingInvite &&
+    /^\/invite\/[A-Za-z0-9_-]+$/.test(pendingInvite)
+  ) {
+    next = pendingInvite;
+  }
   const supabase = await createClient();
 
   if (tokenHash && type) {
